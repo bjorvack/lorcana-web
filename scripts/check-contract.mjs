@@ -76,9 +76,11 @@ export async function checkProvenance(pin) {
   } catch {
     throw new Error('public/catalog/provenance.json is missing — rerun scripts/sync-engine.sh');
   }
-  if (provenance.commit !== pin.commit || provenance.repo !== pin.repo) {
+  // The commit is the pin's identity; the source may be a URL or a local
+  // checkout (CI), so only the commit is compared.
+  if (provenance.commit !== pin.commit) {
     throw new Error(
-      `the exported artifacts were built from ${provenance.repo}@${provenance.commit}` +
+      `the exported artifacts were built from ${provenance.repo ?? 'an unknown source'}@${provenance.commit}` +
         ` but the pin is ${pin.repo}@${pin.commit} — rerun scripts/sync-engine.sh`,
     );
   }
