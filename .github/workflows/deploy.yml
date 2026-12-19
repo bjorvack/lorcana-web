@@ -33,7 +33,7 @@ jobs:
       - name: Read the engine pin
         id: pin
         run: |
-          echo "repo=$(jq -r .repo engine-pin.json)" >> "$GITHUB_OUTPUT"
+          echo "repo=$(jq -r .repo engine-pin.json | sed 's#.*github.com/##; s#\.git$##')" >> "$GITHUB_OUTPUT"
           echo "commit=$(jq -r .commit engine-pin.json)" >> "$GITHUB_OUTPUT"
 
       # rust-lorcana-core is private: the checkout authenticates with the
