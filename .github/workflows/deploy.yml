@@ -2,9 +2,9 @@ name: deploy
 
 # Site delivery (site-deployment spec): the built client publishes to
 # GitHub Pages from the default branch. Each run fetches the engine commit
-# pinned in engine-pin.json fresh from rust-lorcana-core and builds the
-# wasm, catalog, and snapshots from it — rules, data, and code always come
-# from one recorded commit.
+# pinned in engine-pin.json from the private rust-lorcana-core repo and
+# builds the wasm, catalog, and snapshots from it — rules, data, and code
+# always come from one recorded commit.
 
 on:
   push:
@@ -36,6 +36,17 @@ jobs:
           echo "repo=$(jq -r .repo engine-pin.json)" >> "$GITHUB_OUTPUT"
           echo "commit=$(jq -r .commit engine-pin.json)" >> "$GITHUB_OUTPUT"
 
+      # rust-lorcana-core is private: the checkout authenticates with the
+      # ENGINE_TOKEN secret and does not persist credentials.
+      - name: Fetch the engine at the pin
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ steps.pin.outputs.repo }}
+          ref: ${{ steps.pin.outputs.commit }}
+          path: engine-checkout
+          token: ${{ secrets.ENGINE_TOKEN }}
+          persist-credentials: false
+
       - name: Set up Node
         uses: actions/setup-node@v4
         with:
@@ -61,12 +72,10 @@ jobs:
       - name: Install client dependencies
         run: npm ci
 
-      # Fetches the pinned commit fresh from rust-lorcana-core and builds
-      # the wasm + catalog + snapshots from it: a pin bump makes the next
-      # run fetch and build the new engine artifacts. An unpublished pin
-      # fails loudly here by design.
-      - name: Fetch the engine and build its artifacts
-        run: ./scripts/sync-engine.sh
+      # Builds from the engine checkout fetched at the pin: a pin bump
+      # makes the next run fetch and build the new engine artifacts.
+      - name: Build the engine artifacts (wasm + catalog + snapshots)
+        run: LORCANA_ENGINE_SOURCE="$PWD/engine-checkout" ./scripts/sync-engine.sh
 
       - name: Unit tests (vitest)
         run: npm test
