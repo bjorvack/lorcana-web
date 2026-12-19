@@ -3,7 +3,7 @@ import { submitFirst } from './dev';
 
 /** Drives a fresh game to turn 1 with one character played. */
 async function startedGameWithToken(page: Page): Promise<ReturnType<Page['locator']>> {
-  await page.goto('/');
+  await page.goto('/lorcana-web/');
   await page.getByRole('button', { name: 'Start game' }).click();
   const board = page.locator('.board');
   await expect(board).toBeVisible();

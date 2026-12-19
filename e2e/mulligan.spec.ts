@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 test('mulligan: selected cards go back and the hand redraws to seven', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/lorcana-web/');
   await page.getByRole('button', { name: 'Start game' }).click();
   const board = page.locator('.board');
   await expect(board).toBeVisible();
@@ -30,7 +30,7 @@ test('mulligan: selected cards go back and the hand redraws to seven', async ({ 
 });
 
 test('mulligan: confirming with an empty selection keeps the hand', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/lorcana-web/');
   await page.getByRole('button', { name: 'Start game' }).click();
   const overlay = page.locator('.mulligan');
   await expect(overlay).toContainText('Seat 1 — mulligan');

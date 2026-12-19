@@ -4,7 +4,7 @@ import { startedGame } from './dev';
 test('page responsiveness under the AI loop', async ({ page }) => {
   test.setTimeout(60_000);
   page.on('pageerror', (err) => console.log('PAGEEXCEPTION:', err.message));
-  await page.goto('/');
+  await page.goto('/lorcana-web/');
   await page.getByRole('button', { name: 'Start game' }).waitFor();
   await page.locator('select[data-seat="1"]').selectOption('2');
   await page.locator('select[data-seat="2"]').selectOption('1');

@@ -16,7 +16,7 @@ const eventCount = (page: Page): Promise<number> =>
   });
 test('AI-vs-AI plays to a browsable result with paced, pausable autoplay', async ({ page }) => {
   test.setTimeout(180_000);
-  await page.goto('/');
+  await page.goto('/lorcana-web/');
   await page.getByRole('button', { name: 'Start game' }).waitFor();
   // Both seats AI, the third deck for variety.
   await page.locator('select[data-seat="1"]').selectOption('2');

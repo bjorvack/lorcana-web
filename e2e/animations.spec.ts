@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import { submitFirst, queuePending } from './dev';
 
 test('animations play from the event stream and lock input until drained', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/lorcana-web/');
   await page.getByRole('button', { name: 'Start game' }).click();
   const board = page.locator('.board');
   await expect(board).toBeVisible();

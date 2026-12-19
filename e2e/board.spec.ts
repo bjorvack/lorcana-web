@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 test('renders a started game with zones, counts, and meter state', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/lorcana-web/');
   await expect(page.getByRole('heading', { name: 'Lorcana' })).toBeVisible();
 
   await page.getByRole('button', { name: 'Start game' }).click();

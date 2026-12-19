@@ -67,7 +67,7 @@ export async function startedGame(
   page: Page,
   decks: [number, number] = [0, 0],
 ): Promise<ReturnType<Page['locator']>> {
-  await page.goto('/');
+  await page.goto('/lorcana-web/');
   await page.getByRole('button', { name: 'Start game' }).waitFor();
   if (decks[0] !== 0) {
     await page.locator('select[data-seat="1"]').selectOption(String(decks[0]));
