@@ -1,0 +1,70 @@
+{
+  "name": "Ruby & Steel Frontline",
+  "format": "infinity",
+  "inks": [
+    "Ruby",
+    "Steel"
+  ],
+  "cards": [
+    {
+      "id": "minnie-mouse-always-classy",
+      "count": 4
+    },
+    {
+      "id": "sergeant-tibbs-courageous-cat",
+      "count": 4
+    },
+    {
+      "id": "donald-duck-boisterous-fowl",
+      "count": 4
+    },
+    {
+      "id": "gaston-arrogant-hunter",
+      "count": 4
+    },
+    {
+      "id": "lefou-instigator",
+      "count": 4
+    },
+    {
+      "id": "abu-mischievous-monkey",
+      "count": 4
+    },
+    {
+      "id": "aladdin-street-rat",
+      "count": 4
+    },
+    {
+      "id": "peter-pan-fearless-fighter",
+      "count": 4
+    },
+    {
+      "id": "captain-hook-forceful-duelist",
+      "count": 4
+    },
+    {
+      "id": "goons-maleficents-underlings",
+      "count": 4
+    },
+    {
+      "id": "simba-future-king",
+      "count": 4
+    },
+    {
+      "id": "aladdin-cornered-swordsman",
+      "count": 4
+    },
+    {
+      "id": "prince-eric-dashing-and-brave",
+      "count": 4
+    },
+    {
+      "id": "hercules-true-hero",
+      "count": 4
+    },
+    {
+      "id": "aladdin-heroic-outlaw",
+      "count": 4
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "name": "Amber & Ruby Melody",
+  "format": "infinity",
+  "inks": [
+    "Amber",
+    "Ruby"
+  ],
+  "cards": [
+    {
+      "id": "lilo-making-a-wish",
+      "count": 4
+    },
+    {
+      "id": "stitch-new-dog",
+      "count": 4
+    },
+    {
+      "id": "timon-grub-rustler",
+      "count": 4
+    },
+    {
+      "id": "lefou-bumbler",
+      "count": 4
+    },
+    {
+      "id": "minnie-mouse-beloved-princess",
+      "count": 4
+    },
+    {
+      "id": "sebastian-court-composer",
+      "count": 4
+    },
+    {
+      "id": "minnie-mouse-always-classy",
+      "count": 4
+    },
+    {
+      "id": "sergeant-tibbs-courageous-cat",
+      "count": 4
+    },
+    {
+      "id": "donald-duck-boisterous-fowl",
+      "count": 4
+    },
+    {
+      "id": "gaston-arrogant-hunter",
+      "count": 4
+    },
+    {
+      "id": "lefou-instigator",
+      "count": 4
+    },
+    {
+      "id": "abu-mischievous-monkey",
+      "count": 4
+    },
+    {
+      "id": "aladdin-street-rat",
+      "count": 4
+    },
+    {
+      "id": "peter-pan-fearless-fighter",
+      "count": 4
+    },
+    {
+      "id": "ariel-spectacular-singer",
+      "count": 4
+    }
+  ]
+}

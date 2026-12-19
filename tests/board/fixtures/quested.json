@@ -1,0 +1,505 @@
+{
+  "players": {
+    "players": [
+      1,
+      2
+    ],
+    "active": 0
+  },
+  "turn": {
+    "active_player": 1,
+    "number": 5,
+    "phase": "Main"
+  },
+  "lore": {
+    "1": 2,
+    "2": 0
+  },
+  "instances": {
+    "1": {
+      "owner": 1,
+      "controller": 1,
+      "location": {
+        "zone": "Deck",
+        "owner": 1
+      },
+      "definition_id": null,
+      "visibility": "FaceDown",
+      "exerted": false
+    },
+    "2": {
+      "owner": 1,
+      "controller": 1,
+      "location": {
+        "zone": "Hand",
+        "owner": 1
+      },
+      "definition_id": "abu-mischievous-monkey",
+      "visibility": "FaceDown",
+      "exerted": false
+    },
+    "3": {
+      "owner": 1,
+      "controller": 1,
+      "location": {
+        "zone": "Deck",
+        "owner": 1
+      },
+      "definition_id": null,
+      "visibility": "FaceDown",
+      "exerted": false
+    },
+    "4": {
+      "owner": 1,
+      "controller": 1,
+      "location": {
+        "zone": "Hand",
+        "owner": 1
+      },
+      "definition_id": "abu-mischievous-monkey",
+      "visibility": "FaceDown",
+      "exerted": false
+    },
+    "5": {
+      "owner": 1,
+      "controller": 1,
+      "location": {
+        "zone": "Deck",
+        "owner": 1
+      },
+      "definition_id": null,
+      "visibility": "FaceDown",
+      "exerted": false
+    },
+    "6": {
+      "owner": 1,
+      "controller": 1,
+      "location": {
+        "zone": "Hand",
+        "owner": 1
+      },
+      "definition_id": "abu-mischievous-monkey",
+      "visibility": "FaceDown",
+      "exerted": false
+    },
+    "7": {
+      "owner": 1,
+      "controller": 1,
+      "location": {
+        "zone": "Hand",
+        "owner": 1
+      },
+      "definition_id": "abu-mischievous-monkey",
+      "visibility": "FaceDown",
+      "exerted": false
+    },
+    "8": {
+      "owner": 1,
+      "controller": 1,
+      "location": {
+        "zone": "Inkwell",
+        "owner": 1
+      },
+      "definition_id": "abu-mischievous-monkey",
+      "visibility": "FaceDown",
+      "exerted": false
+    },
+    "9": {
+      "owner": 1,
+      "controller": 1,
+      "location": {
+        "zone": "Deck",
+        "owner": 1
+      },
+      "definition_id": null,
+      "visibility": "FaceDown",
+      "exerted": false
+    },
+    "10": {
+      "owner": 1,
+      "controller": 1,
+      "location": {
+        "zone": "Inkwell",
+        "owner": 1
+      },
+      "definition_id": "abu-mischievous-monkey",
+      "visibility": "FaceDown",
+      "exerted": true
+    },
+    "11": {
+      "owner": 1,
+      "controller": 1,
+      "location": {
+        "zone": "Play",
+        "owner": 1
+      },
+      "definition_id": "aladdin-cornered-swordsman",
+      "visibility": "FaceUp",
+      "exerted": false
+    },
+    "12": {
+      "owner": 1,
+      "controller": 1,
+      "location": {
+        "zone": "Deck",
+        "owner": 1
+      },
+      "definition_id": null,
+      "visibility": "FaceDown",
+      "exerted": false
+    },
+    "13": {
+      "owner": 1,
+      "controller": 1,
+      "location": {
+        "zone": "Inkwell",
+        "owner": 1
+      },
+      "definition_id": "aladdin-cornered-swordsman",
+      "visibility": "FaceDown",
+      "exerted": true
+    },
+    "14": {
+      "owner": 1,
+      "controller": 1,
+      "location": {
+        "zone": "Deck",
+        "owner": 1
+      },
+      "definition_id": null,
+      "visibility": "FaceDown",
+      "exerted": false
+    },
+    "15": {
+      "owner": 1,
+      "controller": 1,
+      "location": {
+        "zone": "Deck",
+        "owner": 1
+      },
+      "definition_id": null,
+      "visibility": "FaceDown",
+      "exerted": false
+    },
+    "16": {
+      "owner": 1,
+      "controller": 1,
+      "location": {
+        "zone": "Deck",
+        "owner": 1
+      },
+      "definition_id": null,
+      "visibility": "FaceDown",
+      "exerted": false
+    },
+    "17": {
+      "owner": 1,
+      "controller": 1,
+      "location": {
+        "zone": "Deck",
+        "owner": 1
+      },
+      "definition_id": null,
+      "visibility": "FaceDown",
+      "exerted": false
+    },
+    "18": {
+      "owner": 1,
+      "controller": 1,
+      "location": {
+        "zone": "Deck",
+        "owner": 1
+      },
+      "definition_id": null,
+      "visibility": "FaceDown",
+      "exerted": false
+    },
+    "19": {
+      "owner": 1,
+      "controller": 1,
+      "location": {
+        "zone": "Deck",
+        "owner": 1
+      },
+      "definition_id": null,
+      "visibility": "FaceDown",
+      "exerted": false
+    },
+    "20": {
+      "owner": 1,
+      "controller": 1,
+      "location": {
+        "zone": "Play",
+        "owner": 1
+      },
+      "definition_id": "aladdin-cornered-swordsman",
+      "visibility": "FaceUp",
+      "exerted": false
+    },
+    "21": {
+      "owner": 2,
+      "controller": 2,
+      "location": {
+        "zone": "Hand",
+        "owner": 2
+      },
+      "definition_id": null,
+      "visibility": "FaceDown",
+      "exerted": false
+    },
+    "22": {
+      "owner": 2,
+      "controller": 2,
+      "location": {
+        "zone": "Inkwell",
+        "owner": 2
+      },
+      "definition_id": "abu-mischievous-monkey",
+      "visibility": "FaceDown",
+      "exerted": true
+    },
+    "23": {
+      "owner": 2,
+      "controller": 2,
+      "location": {
+        "zone": "Deck",
+        "owner": 2
+      },
+      "definition_id": null,
+      "visibility": "FaceDown",
+      "exerted": false
+    },
+    "24": {
+      "owner": 2,
+      "controller": 2,
+      "location": {
+        "zone": "Deck",
+        "owner": 2
+      },
+      "definition_id": null,
+      "visibility": "FaceDown",
+      "exerted": false
+    },
+    "25": {
+      "owner": 2,
+      "controller": 2,
+      "location": {
+        "zone": "Deck",
+        "owner": 2
+      },
+      "definition_id": null,
+      "visibility": "FaceDown",
+      "exerted": false
+    },
+    "26": {
+      "owner": 2,
+      "controller": 2,
+      "location": {
+        "zone": "Hand",
+        "owner": 2
+      },
+      "definition_id": null,
+      "visibility": "FaceDown",
+      "exerted": false
+    },
+    "27": {
+      "owner": 2,
+      "controller": 2,
+      "location": {
+        "zone": "Deck",
+        "owner": 2
+      },
+      "definition_id": null,
+      "visibility": "FaceDown",
+      "exerted": false
+    },
+    "28": {
+      "owner": 2,
+      "controller": 2,
+      "location": {
+        "zone": "Inkwell",
+        "owner": 2
+      },
+      "definition_id": "abu-mischievous-monkey",
+      "visibility": "FaceDown",
+      "exerted": true
+    },
+    "29": {
+      "owner": 2,
+      "controller": 2,
+      "location": {
+        "zone": "Deck",
+        "owner": 2
+      },
+      "definition_id": null,
+      "visibility": "FaceDown",
+      "exerted": false
+    },
+    "30": {
+      "owner": 2,
+      "controller": 2,
+      "location": {
+        "zone": "Deck",
+        "owner": 2
+      },
+      "definition_id": null,
+      "visibility": "FaceDown",
+      "exerted": false
+    },
+    "31": {
+      "owner": 2,
+      "controller": 2,
+      "location": {
+        "zone": "Deck",
+        "owner": 2
+      },
+      "definition_id": null,
+      "visibility": "FaceDown",
+      "exerted": false
+    },
+    "32": {
+      "owner": 2,
+      "controller": 2,
+      "location": {
+        "zone": "Hand",
+        "owner": 2
+      },
+      "definition_id": null,
+      "visibility": "FaceDown",
+      "exerted": false
+    },
+    "33": {
+      "owner": 2,
+      "controller": 2,
+      "location": {
+        "zone": "Deck",
+        "owner": 2
+      },
+      "definition_id": null,
+      "visibility": "FaceDown",
+      "exerted": false
+    },
+    "34": {
+      "owner": 2,
+      "controller": 2,
+      "location": {
+        "zone": "Deck",
+        "owner": 2
+      },
+      "definition_id": null,
+      "visibility": "FaceDown",
+      "exerted": false
+    },
+    "35": {
+      "owner": 2,
+      "controller": 2,
+      "location": {
+        "zone": "Hand",
+        "owner": 2
+      },
+      "definition_id": null,
+      "visibility": "FaceDown",
+      "exerted": false
+    },
+    "36": {
+      "owner": 2,
+      "controller": 2,
+      "location": {
+        "zone": "Hand",
+        "owner": 2
+      },
+      "definition_id": null,
+      "visibility": "FaceDown",
+      "exerted": false
+    },
+    "37": {
+      "owner": 2,
+      "controller": 2,
+      "location": {
+        "zone": "Deck",
+        "owner": 2
+      },
+      "definition_id": null,
+      "visibility": "FaceDown",
+      "exerted": false
+    },
+    "38": {
+      "owner": 2,
+      "controller": 2,
+      "location": {
+        "zone": "Deck",
+        "owner": 2
+      },
+      "definition_id": null,
+      "visibility": "FaceDown",
+      "exerted": false
+    },
+    "39": {
+      "owner": 2,
+      "controller": 2,
+      "location": {
+        "zone": "Play",
+        "owner": 2
+      },
+      "definition_id": "aladdin-cornered-swordsman",
+      "visibility": "FaceUp",
+      "exerted": false
+    },
+    "40": {
+      "owner": 2,
+      "controller": 2,
+      "location": {
+        "zone": "Hand",
+        "owner": 2
+      },
+      "definition_id": null,
+      "visibility": "FaceDown",
+      "exerted": false
+    }
+  },
+  "objects": {
+    "1": {
+      "controller": 1,
+      "ready": false,
+      "drying": false,
+      "damage": 0,
+      "top_instance": 20,
+      "depth": 1,
+      "effective_strength": 2,
+      "effective_willpower": 1,
+      "effective_lore": 2,
+      "effective_cost": 2,
+      "printed_keywords": [],
+      "granted_keywords": []
+    },
+    "2": {
+      "controller": 2,
+      "ready": true,
+      "drying": true,
+      "damage": 0,
+      "top_instance": 39,
+      "depth": 1,
+      "effective_strength": 2,
+      "effective_willpower": 1,
+      "effective_lore": 2,
+      "effective_cost": 2,
+      "printed_keywords": [],
+      "granted_keywords": []
+    },
+    "3": {
+      "controller": 1,
+      "ready": true,
+      "drying": true,
+      "damage": 0,
+      "top_instance": 11,
+      "depth": 1,
+      "effective_strength": 2,
+      "effective_willpower": 1,
+      "effective_lore": 2,
+      "effective_cost": 2,
+      "printed_keywords": [],
+      "granted_keywords": []
+    }
+  },
+  "modifiers": []
+}
