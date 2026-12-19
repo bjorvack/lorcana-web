@@ -46,8 +46,8 @@
 
 ## 8. Deployment
 
-- [ ] 8.1 Add the GitHub Actions workflow: engine checkout at pin → wasm build → vitest → playwright (headless chromium) → Vite build → Pages deploy on default branch. Verify: workflow run publishes the site and a fresh visitor can start and finish a game.
-- [ ] 8.2 Add the build-time contract gate: fail the build when the pinned facade lacks a declared method or the catalog/snapshot hash does not match the pin. Verify: temporarily stale pin fails CI with the missing surface named.
+- [x] 8.1 Add the GitHub Actions workflow: engine checkout at pin → wasm build → vitest → playwright (headless chromium) → Vite build → Pages deploy on default branch. Verify: workflow run publishes the site and a fresh visitor can start and finish a game.
+- [x] 8.2 Add the build-time contract gate: fail the build when the pinned facade lacks a declared method or the catalog/snapshot hash does not match the pin. Verify: temporarily stale pin fails CI with the missing surface named.
 
 ## 9. Documentation
 

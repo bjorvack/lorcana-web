@@ -1,0 +1,21 @@
+{
+  "module": {
+    "newGame": { "export": "new_game", "status": "available" },
+    "validateDeck": { "export": "validate_deck", "status": "available" }
+  },
+  "session": {
+    "awaiting": { "export": "awaiting", "status": "available" },
+    "viewFor": { "export": "viewFor", "status": "available" },
+    "enumerate": { "export": "enumerate", "status": "available" },
+    "submit": { "export": "submit", "status": "available" },
+    "result": { "export": "result", "status": "available" },
+    "knowledge": { "export": "knowledge", "status": "available" },
+    "definitions": { "export": "definitions", "status": "available" },
+    "decks": { "export": "decks", "status": "available" },
+    "turnState": { "export": "turn_state", "status": "available" },
+    "eventsSince": { "export": "eventsSince", "status": "available" },
+    "pendingView": { "export": "pendingView", "status": "available" },
+    "setAgent": { "export": "set_agent", "status": "available" },
+    "autoStep": { "export": "auto_step", "status": "available" }
+  }
+}

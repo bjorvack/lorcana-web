@@ -18,7 +18,7 @@ if [ ! -f "$pin_file" ]; then
   exit 1
 fi
 
-repo="$(node -p "require('$pin_file').repo")"
+repo="${LORCANA_ENGINE_SOURCE:-$(node -p "require('$pin_file').repo")}"
 commit="$(node -p "require('$pin_file').commit")"
 
 # Fetch sources: the canonical repo first, then the sibling checkout when
@@ -75,7 +75,10 @@ for (const file of readdirSync('$formats')) {
     writeFileSync('$formats/' + file + '.sha256', digest('$formats/' + file) + '\n');
   }
 }
-console.log('catalog + snapshots exported (sha256 sidecars written)');
+// Provenance for the contract gate (8.2): the artifacts must come from
+// the commit the pin records.
+writeFileSync('$catalog/provenance.json', JSON.stringify({ repo: '$repo', commit: '$commit' }, null, 2) + '\n');
+console.log('catalog + snapshots exported (sha256 sidecars + provenance written)');
 "
 
 node -e "

@@ -2,17 +2,15 @@
  * Declared contract with the engine's wasm facade (`lorcana-wasm`), pinned
  * by `engine-pin.json` (design D1).
  *
- * The full consumed surface is declared here, including methods the pinned
- * build does not provide yet (the engine-side facade change tracked in
- * rust-lorcana-core). `available` entries are enforced at load time: a
- * pinned build missing any of them fails loudly, naming the gap.
- * `pending` entries are aspirational — landing the engine change means
- * flipping them to `available` (the 7.1 pin bump), after which they are
- * enforced too. Pending names are provisional; the engine repo owns the
- * final ones and this wrapper adapts at the pin bump.
+ * The surface lives in `contract.json` — one source of truth shared with
+ * the build-time contract gate (8.2) — and every entry is enforced at load
+ * time: a pinned build missing any of them fails loudly, naming the gap.
+ * Entries may be marked `pending` while an engine-side change is in
+ * flight; pending names are provisional and adapt at the pin bump.
  */
 
 import init, * as glue from '../engine/pkg/lorcana_wasm.js';
+import contractJson from './contract.json';
 
 export interface FacadeMethod {
   /** Export name on the wasm module (module) or session object (session). */
@@ -20,27 +18,18 @@ export interface FacadeMethod {
   readonly status: 'available' | 'pending';
 }
 
-export const FACADE_CONTRACT = {
-  module: {
-    newGame: { export: 'new_game', status: 'available' },
-    validateDeck: { export: 'validate_deck', status: 'available' },
-  },
-  session: {
-    awaiting: { export: 'awaiting', status: 'available' },
-    viewFor: { export: 'viewFor', status: 'available' },
-    enumerate: { export: 'enumerate', status: 'available' },
-    submit: { export: 'submit', status: 'available' },
-    result: { export: 'result', status: 'available' },
-    knowledge: { export: 'knowledge', status: 'available' },
-    definitions: { export: 'definitions', status: 'available' },
-    decks: { export: 'decks', status: 'available' },
-    turnState: { export: 'turn_state', status: 'available' },
-    eventsSince: { export: 'eventsSince', status: 'available' },
-    pendingView: { export: 'pendingView', status: 'available' },
-    setAgent: { export: 'set_agent', status: 'available' },
-    autoStep: { export: 'auto_step', status: 'available' },
-  },
-} as const satisfies Record<string, Record<string, FacadeMethod>>;
+export interface FacadeMethod {
+  /** Export name on the wasm module (module) or session object (session). */
+  readonly export: string;
+  readonly status: 'available' | 'pending';
+}
+
+export interface FacadeContract {
+  readonly module: Readonly<Record<string, FacadeMethod>>;
+  readonly session: Readonly<Record<string, FacadeMethod>>;
+}
+
+export const FACADE_CONTRACT = contractJson as unknown as FacadeContract;
 
 /** Raw facade for one live game, as exposed by wasm-bindgen. */
 export interface EngineSession {
@@ -85,7 +74,7 @@ export class FacadeContractError extends Error {
   }
 }
 
-type MethodMap = Record<string, FacadeMethod>;
+type MethodMap = Readonly<Record<string, FacadeMethod>>;
 
 /**
  * Enforces the `available` half of a declared surface, naming every gap.
