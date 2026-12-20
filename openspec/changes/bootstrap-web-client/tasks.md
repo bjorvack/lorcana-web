@@ -51,8 +51,8 @@
 
 ## 9. Documentation
 
-- [ ] 9.1 Write the client design doc (`docs/board-and-visibility.md`): layout reference (Hearthstone-derived conventions), the CR 2.3.0 visibility matrix with rule citations, art pipeline conventions, and the engine-pin workflow. Verify: doc reviewed against `visibility-rules` spec — every rule in the spec appears with its CR citation.
-- [ ] 9.2 Update the README with setup (node + rust toolchain + wasm-pack), local dev loop (`sync-engine.sh`, `npm run dev`), test commands, and deployment notes. Verify: a fresh machine walkthrough succeeds using only the README.
+- [x] 9.1 Write the client design doc (`docs/board-and-visibility.md`): layout reference (Hearthstone-derived conventions), the CR 2.3.0 visibility matrix with rule citations, art pipeline conventions, and the engine-pin workflow. Verify: doc reviewed against `visibility-rules` spec — every rule in the spec appears with its CR citation.
+- [x] 9.2 Update the README with setup (node + rust toolchain + wasm-pack), local dev loop (`sync-engine.sh`, `npm run dev`), test commands, and deployment notes. Verify: a fresh machine walkthrough succeeds using only the README.
 
 ## Workflow follow-up
 
