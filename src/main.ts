@@ -1,5 +1,6 @@
 import './style.css';
-import { GameHost, type HostState } from './engine/host';
+import { AnimationQueue } from './engine/events';
+import { GameHost, type HostState, type SeatControl } from './engine/host';
 import { GameSession } from './engine/session';
 import { buildBoard, type BoardViewModel } from './board/board';
 import { createBoardRenderer } from './board/render';
@@ -60,7 +61,11 @@ async function setup(): Promise<void> {
 
     const controlSelect = document.createElement('select');
     controlSelect.dataset.control = String(player);
-    for (const [value, name] of [['human', 'Human'], ['ai', 'AI (heuristic)']] as const) {
+    for (const [value, name] of [
+      ['human', 'Human'],
+      ['ai', 'AI (heuristic)'],
+      ['ai-trained', 'AI (trained model)'],
+    ] as const) {
       const option = document.createElement('option');
       option.value = value;
       option.textContent = name;
@@ -82,10 +87,12 @@ async function setup(): Promise<void> {
     return [decks[first] as Decklist, decks[second] as Decklist];
   };
 
-  const seatControls = (): ['human' | 'ai', 'human' | 'ai'] => {
+  const seatControls = (): SeatControl[] => {
     const first = document.querySelector<HTMLSelectElement>('select[data-control="1"]')?.value;
     const second = document.querySelector<HTMLSelectElement>('select[data-control="2"]')?.value;
-    return [first === 'ai' ? 'ai' : 'human', second === 'ai' ? 'ai' : 'human'];
+    const normalize = (value: string | undefined): 'human' | 'ai' | 'ai-trained' =>
+      value === 'ai-trained' ? 'ai-trained' : value === 'ai' ? 'ai' : 'human';
+    return [normalize(first), normalize(second)];
   };
 
   const validate = async (): Promise<void> => {
@@ -110,7 +117,7 @@ async function setup(): Promise<void> {
 
   start.addEventListener('click', () => {
     const [first, second] = selected();
-    const [control1, control2] = seatControls();
+    const [control1 = 'human', control2 = 'human'] = seatControls();
     void startGame(
       definitions,
       snapshot,
@@ -119,7 +126,6 @@ async function setup(): Promise<void> {
       { 1: control1, 2: control2 },
     );
   });
-
   const screen = document.createElement('main');
   screen.className = 'setup';
   const heading = document.createElement('h1');
@@ -137,13 +143,12 @@ async function startGame(
   snapshot: string,
   seat1: ReturnType<typeof seatFrom>,
   seat2: ReturnType<typeof seatFrom>,
-  controls: Record<number, 'human' | 'ai'>,
+  controls: Record<number, SeatControl>,
 ): Promise<void> {
   if (!app) return;
   void snapshot;
   const viewer = 1;
   const session = await GameSession.create(0, [seat1, seat2], definitions);
-  const host = new GameHost(session, controls, viewer);
 
   const status = document.createElement('div');
   status.className = 'host-status';
@@ -153,9 +158,48 @@ async function startGame(
   boardHost.className = 'board-host';
   app.replaceChildren(status, autoplayBar, boardHost);
 
+  // The trained model is a lazy, optional download (~10.6 MB gzipped):
+  // fetched only when a seat is configured for it, with a visible
+  // progress indicator (the trained change's accepted trade-off).
+  const needsTrainedModel = Object.values(controls).some((c) => c === 'ai-trained');
+  let trainedWeights: Uint8Array | undefined;
+  if (needsTrainedModel) {
+    status.textContent = 'Fetching the trained model…';
+    const response = await fetch('models/trained.bpk');
+    if (!response.ok) throw new Error(`models/trained.bpk: ${response.status}`);
+    const total = Number(response.headers.get('content-length') ?? 0);
+    if (response.body !== null && total > 0) {
+      const reader = response.body.getReader();
+      const chunks: Uint8Array[] = [];
+      let loaded = 0;
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        chunks.push(value);
+        loaded += value.length;
+        status.textContent =
+          `Fetching the trained model… ${(loaded / 1_048_576).toFixed(1)} /` +
+          ` ${(total / 1_048_576).toFixed(1)} MB`;
+      }
+      const merged = new Uint8Array(loaded);
+      let offset = 0;
+      for (const chunk of chunks) {
+        merged.set(chunk, offset);
+        offset += chunk.length;
+      }
+      trainedWeights = merged;
+    } else {
+      trainedWeights = new Uint8Array(await response.arrayBuffer());
+    }
+    status.textContent = 'Trained model loaded.';
+  }
+
+  const host = new GameHost(session, controls, viewer, new AnimationQueue(), trainedWeights);
+
   const renderer = createBoardRenderer(boardHost);
   const catalog = indexCatalog(definitions as never);
   let mulliganOverlay: HTMLElement | null = null;
+  const historyLog: { seq: number; kind: string; text: string }[] = [];
 
   const refresh = async (): Promise<BoardViewModel> => {
     const view = (await session.viewFor(viewer)) as never;
@@ -166,7 +210,10 @@ async function startGame(
       effectId: String(entry.effect_id),
       sourceDefinitionId: entry.name ?? null,
     }));
-    const model = buildBoard(view, catalog, viewer, { bag });
+    const model = buildBoard(view, catalog, viewer, {
+      bag,
+      events: historyLog.map((entry) => ({ ...entry })),
+    });
     renderer.update(model);
     return model;
   };
@@ -255,11 +302,18 @@ async function startGame(
   };
 
   // Playback (4.4): drain the animation queue, refresh to the resulting
-  // state, play the events, and only then release the input lock.
+  // state, play the events, and only then release the input lock. The
+  // same events feed the history panel (newest last).
   const drainAndPlay = async (): Promise<BoardViewModel> => {
     const events = host.queue.drain();
     const model = await refresh();
     if (events.length === 0) return model;
+    for (const event of events) {
+      const participants =
+        ((event.payload as { affected_cards?: number[] }).affected_cards ?? []).join(', ') ||
+        ((event.payload as { affected_players?: number[] }).affected_players ?? []).join(', ');
+      historyLog.push({ seq: event.seq, kind: event.kind, text: `#${event.seq} ${event.kind}${participants ? ` — ${participants}` : ''}` });
+    }
     renderer.setLocked(true);
     try {
       await renderer.playEvents(events);

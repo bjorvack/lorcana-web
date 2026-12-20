@@ -54,9 +54,14 @@ export async function checkFacadeSurface(contract) {
   }
 }
 
-/** The catalog and snapshot artifacts must match their recorded hashes. */
+/** The exported artifacts must match their recorded hashes. */
 export async function checkArtifactHashes() {
-  const artifacts = ['public/catalog/set1.json', 'public/formats/core.ron', 'public/formats/infinity.ron'];
+  const artifacts = [
+    'public/catalog/set1.json',
+    'public/models/trained.bpk',
+    'public/formats/core.ron',
+    'public/formats/infinity.ron',
+  ];
   for (const path of artifacts) {
     const recorded = (await readFile(new URL(`${path}.sha256`, root), 'utf8')).trim();
     const actual = createHash('sha256').update(await readFile(new URL(path, root))).digest('hex');

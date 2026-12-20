@@ -13,10 +13,10 @@ import { EngineError, GameSession, type GameResult } from './session';
  */
 
 /** Who drives a seat. */
-export type SeatControl = 'human' | 'ai';
+export type SeatControl = 'human' | 'ai' | 'ai-trained';
 
 /** The engine agents a seat can be driven by (design D8). */
-export type SeatAgent = 'heuristic' | 'random';
+export type SeatAgent = 'heuristic' | 'random' | 'trained';
 
 /** Observable host phase — the input-lock state machine. */
 export type HostState =
@@ -66,15 +66,18 @@ export class GameHost {
   private paused = false;
   private stepRequests = 0;
   private resumeWaiters: Array<() => void> = [];
+  private trainedWeights: Uint8Array | undefined;
 
   constructor(
     private readonly session: GameSession,
     private readonly controls: Readonly<Record<number, SeatControl>>,
     viewer: number,
     queue: AnimationQueue = new AnimationQueue(),
+    trainedWeights?: Uint8Array,
   ) {
     this.queue = queue;
     this.feed = new ChangeFeed(session, viewer);
+    this.trainedWeights = trainedWeights;
     // `ended()` may never be observed (fire-and-forget hosts); silence the
     // otherwise-unhandled rejection.
     this.finished.promise.catch(() => {});
@@ -170,6 +173,13 @@ export class GameHost {
         for (const [seat, control] of Object.entries(this.controls)) {
           if (control === 'ai') {
             await this.session.setAgent(Number(seat), 'heuristic');
+          } else if (control === 'ai-trained') {
+            if (this.trainedWeights === undefined) {
+              throw new Error(
+                `seat ${seat} is configured for the trained model but no weights were loaded`,
+              );
+            }
+            await this.session.setAgentModel(Number(seat), this.trainedWeights);
           }
         }
       } catch (error) {
@@ -237,7 +247,7 @@ export class GameHost {
           this.notifyStable();
           return;
         }
-        if ((this.controls[seat] ?? 'human') === 'ai') {
+        if ((this.controls[seat] ?? 'human') !== 'human') {
           this.setState({ phase: 'acting', seat });
           await this.pace();
           const mark = await this.feed.mark();

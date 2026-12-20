@@ -16,6 +16,7 @@
     "eventsSince": { "export": "eventsSince", "status": "available" },
     "pendingView": { "export": "pendingView", "status": "available" },
     "setAgent": { "export": "set_agent", "status": "available" },
-    "autoStep": { "export": "auto_step", "status": "available" }
+    "autoStep": { "export": "auto_step", "status": "available" },
+    "setAgentModel": { "export": "set_agent_model", "status": "available" }
   }
 }

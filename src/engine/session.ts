@@ -59,6 +59,8 @@ export interface EngineSession {
   set_agent(player: bigint, agent: string): void;
   /** Applies one agent decision for the awaiting seat; returns the seat. */
   auto_step(): bigint;
+  /** Delivers trained-model weights and attaches the trained agent. */
+  set_agent_model(player: bigint, weights: Uint8Array): void;
 }
 
 /** Raw module-level facade. */
@@ -349,6 +351,27 @@ export class GameSession {
   /** Whether the pinned facade exposes agent stepping. */
   supportsAgentStepping(): boolean {
     return typeof (this.raw as { auto_step?: unknown }).auto_step === 'function';
+  }
+
+  /**
+   * Delivers trained-model weights (the engine's committed burnpack
+   * artifact, exported to `public/models/trained.bpk`) and attaches the
+   * trained agent to the seat. The artifact's vocabulary and feature
+   * schema are verified against the game before any decision.
+   */
+  async setAgentModel(seat: number, weights: Uint8Array): Promise<void> {
+    const raw = this.raw as EngineSession;
+    if (typeof raw.set_agent_model !== 'function') {
+      throw new EngineError(
+        'setAgentModel',
+        'the pinned facade predates the trained model; bump the engine pin',
+      );
+    }
+    try {
+      raw.set_agent_model(BigInt(seat), weights);
+    } catch (error) {
+      throw new EngineError('setAgentModel', error);
+    }
   }
 
   /**

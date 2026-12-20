@@ -65,6 +65,20 @@ cp "$work/fixtures/formats/"*.ron "$formats/"
 
 # Record the exported bytes so CI can fail loudly on drift (task 8.2):
 # the committed files must be exactly what this pin produces.
+# after the wasm + catalog steps: the trained seat (7.x follow-up) fetches
+# this model lazily; the sha256 sidecar feeds the contract gate.
+MODEL_SRC="$work/crates/lorcana-nn/assets/trained/model.bpk"
+if [ -f "$MODEL_SRC" ]; then
+    mkdir -p "$root/public/models"
+    cp "$MODEL_SRC" "$root/public/models/trained.bpk"
+    node -e "
+const { createHash } = require('node:crypto');
+const { readFileSync, writeFileSync } = require('node:fs');
+writeFileSync('$root/public/models/trained.bpk.sha256',
+  createHash('sha256').update(readFileSync('$root/public/models/trained.bpk')).digest('hex') + '\n');
+"
+fi
+
 node -e "
 const { createHash } = require('node:crypto');
 const { readFileSync, writeFileSync, readdirSync } = require('node:fs');

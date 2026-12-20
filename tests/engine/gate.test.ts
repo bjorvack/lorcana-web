@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import {
   checkArtifactHashes,
@@ -6,9 +8,9 @@ import {
 } from '../../scripts/check-contract.mjs';
 import { FACADE_CONTRACT } from '../../src/engine/session';
 
-const pin = {
-  repo: 'https://github.com/bjorvack/rust-lorcana-core.git',
-  commit: '248b2c3ed73d8fd7a46757c832489b9a0c524737',
+const pin = JSON.parse(readFileSync(fileURLToPath(new URL('../../engine-pin.json', import.meta.url)), 'utf8')) as {
+  repo: string;
+  commit: string;
 };
 
 describe('contract gate (8.2)', () => {

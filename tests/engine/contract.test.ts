@@ -56,6 +56,7 @@ describe('engine facade contract', () => {
       'pendingView',
       'setAgent',
       'autoStep',
+      'setAgentModel',
     ]);
   });
 });
