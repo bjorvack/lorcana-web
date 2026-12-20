@@ -442,7 +442,15 @@ export function createBoardRenderer(
           }
         } else if (entry.kind === 'play') {
           node.classList.add('playable');
-          node.append(affordanceButton('Play', 'play', entry.action));
+          // The variant label comes from the card's declared play options:
+          // the engine enumerates the normal ink-cost play as option 0 and
+          // each declared option as option (i + 1) — Sing/Shift/….
+          const summary = node.dataset.cardId === undefined ? undefined : summaries.get(node.dataset.cardId);
+          const label =
+            entry.option !== null && entry.option > 0
+              ? (summary?.optionKinds[entry.option - 1] ?? 'Play')
+              : 'Play';
+          node.append(affordanceButton(label, 'play', entry.action));
         }
       }
     }

@@ -533,6 +533,22 @@ async function startGame(
         await host.submit(match);
         return match;
       },
+      submitInkExcluding: async (exclusions: string[]) => {
+        await host.waitForInput();
+        const legal = (await session.enumerate()) as EnumeratedAction[];
+        const view = (await session.viewFor(viewer)) as {
+          instances: Record<string, { definition_id: string | null }>;
+        };
+        const match = legal.find((action) => {
+          const ink = (action as { Command?: { Ink?: { card?: number } } }).Command?.Ink;
+          if (ink?.card === undefined) return false;
+          const definition = view.instances[String(ink.card)]?.definition_id ?? '';
+          return !exclusions.some((substr) => definition.includes(substr));
+        });
+        if (match === undefined) throw new Error('no inkable card outside the exclusions');
+        await host.submit(match);
+        return match;
+      },
       setAgent: (seat: number, agent: string): void => {
         void session.setAgent(seat, agent as 'heuristic' | 'random');
       },

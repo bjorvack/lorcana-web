@@ -8,6 +8,7 @@ export interface LorcanaDev {
   submitFirst(kind?: string): Promise<unknown>;
   submitPlayByDefinition(substr: string): Promise<unknown>;
   submitInkByDefinition(substr: string): Promise<unknown>;
+  submitInkExcluding(exclusions: string[]): Promise<unknown>;
   answerChoices(): Promise<number>;
   queuePending(): number;
   autoStep(): Promise<number>;
@@ -46,6 +47,13 @@ export const submitInkByDefinition = (page: Page, substr: string): Promise<unkno
     if (hook === undefined) throw new Error('dev hook missing');
     return hook.submitInkByDefinition(needle);
   }, substr);
+
+export const submitInkExcluding = (page: Page, exclusions: string[]): Promise<unknown> =>
+  page.evaluate((needles) => {
+    const hook = window.__lorcanaDev;
+    if (hook === undefined) throw new Error('dev hook missing');
+    return hook.submitInkExcluding(needles);
+  }, exclusions);
 
 /** Answers pending bag/resolution choices without touching other actions. */
 export const answerChoices = (page: Page): Promise<number> =>

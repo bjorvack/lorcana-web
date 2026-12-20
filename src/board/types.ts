@@ -40,6 +40,8 @@ export interface CardDefinition {
   readonly text?: readonly string[];
   readonly keywords?: readonly unknown[];
   readonly abilities?: readonly unknown[];
+  /** Declared play variants; kind is 'Sing'/'Shift'/… or a tagged object. */
+  readonly play_options?: ReadonlyArray<{ readonly kind: unknown }>;
 }
 
 /** Where a card sits, and whose copy of the zone it occupies. */

@@ -26,6 +26,8 @@ export interface CardSummary {
   readonly stats: { strength?: number; willpower?: number; lore?: number };
   readonly keywords: readonly KeywordBadge[];
   readonly abilityTexts: readonly string[];
+  /** Declared play-option kinds, by option index (Play/Sing/Shift/…). */
+  readonly optionKinds: readonly string[];
 }
 
 /** One signed modifier chip next to an affected value (5.3). */
@@ -215,6 +217,7 @@ const buildSummary = (
       stats: {},
       keywords: [],
       abilityTexts: [],
+      optionKinds: [],
     };
   }
   return {
@@ -226,6 +229,10 @@ const buildSummary = (
     stats: printedStats(definition),
     keywords: parseKeywords(definition.keywords),
     abilityTexts: abilityTexts(definition),
+    optionKinds: (definition.play_options ?? []).map((option) => {
+      const kind = (option as { kind: unknown }).kind;
+      return typeof kind === 'string' ? kind : Object.keys(kind as object)[0] ?? 'Play';
+    }),
   };
 };
 

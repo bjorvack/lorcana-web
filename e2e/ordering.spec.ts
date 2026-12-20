@@ -31,6 +31,13 @@ test('an ordering request is arranged in the panel and submitted bottom-to-top',
   await expect(panel).toContainText('Pending effect');
   await panel.locator('.choice-option').first().click();
 
+  // MUSICAL DEBUT may reveal a song from the looked-at cards into the
+  // hand ("You may reveal"): the deck carries songs now, so the optional
+  // Cards decision appears before the ordering. Decline it (the first
+  // enumerated option chooses none) so all four cards remain to arrange.
+  await expect(panel).toBeVisible();
+  await panel.locator('.choice-option').first().click();
+
   // The ordering request: four looked-at cards, arranged bottom to top.
   await expect(panel.locator('.ordering-item')).toHaveCount(4);
   const items = panel.locator('.ordering-item');
