@@ -326,7 +326,7 @@ async function startGame(
   const describe = (state: HostState): string => {
     switch (state.phase) {
       case 'awaiting-input':
-        return controls[state.seat] === 'ai'
+        return controls[state.seat] !== 'human'
           ? `Seat ${state.seat} (AI) to act`
           : `Seat ${state.seat} to act`;
       case 'acting':
@@ -429,7 +429,7 @@ async function startGame(
   // Autoplay controls (7.2): pause/resume, single-step, two speeds. The
   // AI dwell keeps the loop followable; the acting indicator is the
   // identity panel's active highlight plus the status line.
-  if (Object.values(controls).some((control) => control === 'ai')) {
+  if (Object.values(controls).some((control) => control !== 'human')) {
     host.setPacing(1200);
     const pause = document.createElement('button');
     pause.className = 'autoplay-control';
