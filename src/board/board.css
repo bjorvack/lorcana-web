@@ -8,6 +8,10 @@
   grid-template-columns: minmax(0, 1fr) auto;
   grid-template-rows: auto minmax(0, 1fr);
   height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  box-sizing: border-box;
   background: radial-gradient(circle at 50% 40%, #1d2a4a, #0b0f1d 75%);
   color: #e8e6f0;
   font-family: system-ui, sans-serif;
@@ -325,7 +329,13 @@
 }
 
 .hand-fan {
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+}
+
+.hand-card {
+  flex: 0 0 auto;
 }
 
 .hand-card {
@@ -540,6 +550,7 @@
 
 /* The mulligan screen (6.5): a dedicated overlay over the board. */
 .mulligan {
+  overflow: auto;
   position: fixed;
   inset: 0;
   z-index: 50;
@@ -604,6 +615,7 @@
   color: #e8e6f0;
   max-width: min(30rem, 90vw);
   max-height: 80vh;
+  max-height: 80dvh;
   overflow: auto;
   box-shadow: 0 0.6rem 1.8rem #000c;
 }
@@ -760,5 +772,123 @@
 
   .hand-fan {
     flex-wrap: nowrap;
+  }
+}
+
+/* Touch: comfortable hit targets and no tap highlight flash. */
+@media (pointer: coarse) {
+  .board {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .affordance,
+  .autoplay-control {
+    min-height: 2.25rem;
+    padding: 0.3rem 0.8rem;
+    font-size: 0.8rem;
+  }
+
+  .affordance.end-turn {
+    min-height: 2.75rem;
+  }
+
+  .hand-card,
+  .token {
+    -webkit-touch-callout: none;
+    user-select: none;
+  }
+}
+
+/* Phones in landscape: ~360-430px of height. Compact every band so the
+ * play rows, both edges and the hand all fit without scrolling the page. */
+@media (max-height: 30rem) {
+  .table {
+    gap: 0.15rem;
+    padding: 0.25rem 0.5rem;
+  }
+
+  .identity-panel {
+    min-width: 8rem;
+    padding: 0.15rem 0.4rem;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.1rem 0.5rem;
+  }
+
+  .piles {
+    gap: 0.4rem;
+    font-size: 0.65rem;
+  }
+
+  .drop {
+    width: 0.55rem;
+    height: 0.55rem;
+  }
+
+  .play-row {
+    min-height: 3rem;
+    gap: 0.3rem;
+  }
+
+  .token {
+    min-width: 5.2rem;
+    padding: 0.2rem 0.35rem;
+  }
+
+  .hand-backs,
+  .hand-fan {
+    min-height: 3rem;
+  }
+
+  .hand-card {
+    width: 6.4rem;
+    padding: 0.25rem;
+    font-size: 0.62rem;
+  }
+
+  .hand-card .text {
+    display: none;
+  }
+
+  .end-turn-bar,
+  .autoplay-controls,
+  .strip {
+    min-height: 0;
+  }
+
+  .affordance {
+    min-height: 1.9rem;
+  }
+
+  .history {
+    max-width: 2.2rem;
+    overflow: hidden;
+  }
+
+  .history h2,
+  .history-entries {
+    display: none;
+  }
+
+  .mulligan {
+    justify-content: flex-start;
+    gap: 0.4rem;
+    padding: 0.5rem;
+  }
+
+  .mulligan h2 {
+    margin: 0.2rem 0;
+    font-size: 1rem;
+  }
+
+  .choice-panel,
+  .challenge-preview {
+    padding: 0.6rem 0.8rem;
+    gap: 0.35rem;
+  }
+
+  .choice-options {
+    max-height: 40vh;
   }
 }

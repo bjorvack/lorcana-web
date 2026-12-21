@@ -560,24 +560,56 @@ export function createBoardRenderer(
     lens.style.width = `${width}rem`;
     const left = Math.min(rect.left - boardRect.left, boardRect.width - width * 16 - 8);
     lens.style.left = `${Math.max(4, left)}px`;
-    lens.style.top = `${Math.max(4, rect.top - boardRect.top - 4)}px`;
+    lens.style.top = '4px';
+    const lensHeight = lens.getBoundingClientRect().height;
+    const maxTop = Math.max(4, boardRect.height - lensHeight - 4);
+    lens.style.top = `${Math.min(maxTop, Math.max(4, rect.top - boardRect.top - 4))}px`;
   };
   const hideLens = (): void => {
     lens.hidden = true;
     lens.innerHTML = '';
   };
-  container.addEventListener('mouseover', (event) => {
-    const target = (event.target as HTMLElement).closest<HTMLElement>('.token, .hand-card');
-    if (target === null) return;
+  // Touch has no hover: a long-press shows the lens until release, and the
+  // compatibility mouse events a tap synthesises must not leave it stuck.
+  let lastPointerType = 'mouse';
+  let pressTimer: ReturnType<typeof setTimeout> | undefined;
+  const lensTarget = (event: Event): HTMLElement | null =>
+    (event.target as HTMLElement).closest<HTMLElement>('.token, .hand-card');
+  const lensFor = (target: HTMLElement): void => {
     const id = target.dataset.cardId;
     if (id === undefined) return;
     const summary = summaries.get(id);
-    if (summary === undefined) return;
-    showLens(summary, target);
+    if (summary !== undefined) showLens(summary, target);
+  };
+  const cancelPress = (): void => {
+    if (pressTimer !== undefined) clearTimeout(pressTimer);
+    pressTimer = undefined;
+  };
+  container.addEventListener('pointerdown', (event) => {
+    lastPointerType = event.pointerType;
+    if (event.pointerType === 'mouse') return;
+    const target = lensTarget(event);
+    cancelPress();
+    if (target === null) return;
+    pressTimer = setTimeout(() => lensFor(target), 400);
+  });
+  for (const type of ['pointerup', 'pointercancel']) {
+    container.addEventListener(type, () => {
+      cancelPress();
+      if (lastPointerType !== 'mouse') hideLens();
+    });
+  }
+  container.addEventListener('contextmenu', (event) => {
+    if (lastPointerType !== 'mouse' && lensTarget(event) !== null) event.preventDefault();
+  });
+  container.addEventListener('mouseover', (event) => {
+    if (lastPointerType !== 'mouse') return;
+    const target = lensTarget(event);
+    if (target !== null) lensFor(target);
   });
   container.addEventListener('mouseout', (event) => {
-    const target = (event.target as HTMLElement).closest<HTMLElement>('.token, .hand-card');
-    if (target !== null) hideLens();
+    if (lastPointerType !== 'mouse') return;
+    if (lensTarget(event) !== null) hideLens();
   });
 
   return {
