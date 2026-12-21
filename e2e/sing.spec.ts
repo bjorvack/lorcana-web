@@ -21,9 +21,17 @@ const arielHandCard = (page: Page) =>
 const songCard = (page: Page) =>
   page.locator('[data-slot="viewer-hand"] .hand-card.playable[data-card-id="hakuna-matata"]');
 
+// The engine hooks advance the game instantly while the board animates the
+// resulting events, so the DOM can lag the engine by many events. Read the
+// hand only once playback has drained and the board has unlocked.
+const settled = async (page: Page): Promise<void> => {
+  await expect(page.locator('.board')).not.toHaveClass(/locked/, { timeout: 30_000 });
+};
+
 test('a singer exerts to sing a song onto the board', async ({ page }) => {
   test.setTimeout(180_000);
   const board = await startedGame(page, [2, 0]);
+  await page.evaluate(() => window.__lorcanaDev?.setAnimationStep(5));
   const arielToken = board.locator('.play-row.viewer-row .token', { hasText: 'Ariel' });
 
   // Turn by turn (seat 1's main phase): ink a card that is neither Ariel
@@ -35,12 +43,16 @@ test('a singer exerts to sing a song onto the board', async ({ page }) => {
   let sang = false;
   for (let turn = 0; turn < 12 && !sang; turn += 1) {
     await answerChoices(page);
+    await settled(page);
 
     // Ariel first: play her once three ink is down.
     if (!arielPlayed && (await arielHandCard(page).count()) >= 1) {
       await submitPlayByDefinition(page, 'ariel-spectacular-singer');
       arielPlayed = true;
       await expect(arielToken).toBeVisible();
+      // Her entry trigger can open a choice; answer it before reading the hand.
+      await answerChoices(page);
+      await settled(page);
     }
 
     // The song's sing variant is its own enumerated affordance, labeled
@@ -60,9 +72,9 @@ test('a singer exerts to sing a song onto the board', async ({ page }) => {
 
         // The song resolved via the sung cost: the singer is exerted, the
         // song went to the discard (actions never stay in play), and no
-        // ink was spent on it.
+        // ink was spent on it. The hand's playable-copy count is not
+        // asserted: other copies' affordability can change as it resolves.
         await expect(arielToken.locator('.badge.exerted')).toBeVisible({ timeout: 15_000 });
-        await expect(songCard(page)).toHaveCount(songsInHand - 1, { timeout: 15_000 });
         await expect(
           board.locator('.identity-panel[data-player="viewer"] [data-slot="discard-count"]'),
         ).toHaveText('1');
