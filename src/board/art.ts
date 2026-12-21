@@ -27,18 +27,23 @@ export interface ArtResolver {
   icon(keyword: string): Promise<string | null>;
 }
 
-export function createArtResolver(base = 'art/', probe: ArtProbe = fetchProbe): ArtResolver {
+export function createArtResolver(
+  base = 'art/',
+  probe: ArtProbe = fetchProbe,
+  /** Appended to every asset URL (the cache-busting version query). */
+  suffix = '',
+): ArtResolver {
   return {
     async card(slug) {
-      const url = `${base}cards/${slug}.webp`;
+      const url = `${base}cards/${slug}.webp${suffix}`;
       return (await probe(url)) ? url : null;
     },
     async frame(ink) {
-      const url = `${base}frames/${ink.toLowerCase()}.svg`;
+      const url = `${base}frames/${ink.toLowerCase()}.svg${suffix}`;
       return (await probe(url)) ? url : null;
     },
     async icon(keyword) {
-      const url = `${base}icons/${keyword.toLowerCase()}.svg`;
+      const url = `${base}icons/${keyword.toLowerCase()}.svg${suffix}`;
       return (await probe(url)) ? url : null;
     },
   };
