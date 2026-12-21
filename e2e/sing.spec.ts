@@ -91,11 +91,12 @@ test('a singer exerts to sing a song onto the board', async ({ page }) => {
 
     if (sang) break;
 
-    // Ink for the turn (never Ariel — she is the singer), then pass both
-    // seats. No generic plays: the first affordable card would be the
-    // song itself, played for ink before it could be sung.
+    // Ink for the turn (never Ariel — she is the singer — nor the song,
+    // which would otherwise be inked away before it could be sung), then
+    // pass both seats. No generic plays: the first affordable card would
+    // be the song itself, played for ink before it could be sung.
     try {
-      await submitInkExcluding(page, ['ariel-spectacular-singer']);
+      await submitInkExcluding(page, ['ariel-spectacular-singer', 'hakuna-matata']);
     } catch {
       // The hand has no other inkable card this turn — pass instead.
     }
