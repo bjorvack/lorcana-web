@@ -41,3 +41,11 @@ describe('art resolver tiers (design D4)', () => {
     expect(() => readFileSync(`${publicDir}art/.gitkeep`)).not.toThrow();
   });
 });
+
+describe('cache-busting suffix', () => {
+  it('appends the version query to probed and returned URLs', async () => {
+    const art = createArtResolver('art/', probeOf(['art/cards/a.webp?v=abc']), '?v=abc');
+    await expect(art.card('a')).resolves.toBe('art/cards/a.webp?v=abc');
+    await expect(art.card('b')).resolves.toBeNull();
+  });
+});

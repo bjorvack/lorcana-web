@@ -50,7 +50,7 @@ test('hover lens opens with full text and closes without board changes', async (
 test('a fixture art file renders as art; missing art falls back', async ({ page }) => {
   // Any card-art probe is served the committed fixture webp, so the art
   // tier is deterministic in CI.
-  await page.route('**/art/cards/*.webp', (route) =>
+  await page.route('**/art/cards/*.webp*', (route) =>
     route.fulfill({ path: 'public/art/cards/aladdin-street-rat.webp' }),
   );
   const token = await startedGameWithToken(page);

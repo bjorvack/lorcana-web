@@ -4,6 +4,7 @@ import type { AffordanceLayer, ChallengeAffordance, EnumeratedAction } from './a
 import type { ChoicePanel, ChoiceOption } from './choices';
 import { orderingActionFor } from './choices';
 import { challengePreview } from './board';
+import { VERSION_QUERY } from '../assets';
 import { createArtResolver, type ArtResolver } from './art';
 import './board.css';
 
@@ -234,7 +235,7 @@ const tokenForInstance = (container: HTMLElement, instanceId: number): HTMLEleme
 
 export function createBoardRenderer(
   container: HTMLElement,
-  art: ArtResolver = createArtResolver(),
+  art: ArtResolver = createArtResolver('art/', undefined, VERSION_QUERY),
 ): BoardRenderer {
   container.classList.add('board');
   container.innerHTML = `

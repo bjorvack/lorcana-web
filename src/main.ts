@@ -2,6 +2,7 @@ import './style.css';
 import { AnimationQueue } from './engine/events';
 import { GameHost, type HostState, type SeatControl } from './engine/host';
 import { GameSession } from './engine/session';
+import { versioned } from './assets';
 import { buildBoard, type BoardViewModel } from './board/board';
 import { createBoardRenderer } from './board/render';
 import { indexCatalog } from './board/types';
@@ -23,7 +24,7 @@ const mulliganCards = (action: EnumeratedAction): readonly number[] => {
 };
 
 async function fetchText(url: string): Promise<string> {
-  const response = await fetch(url);
+  const response = await fetch(versioned(url));
   if (!response.ok) {
     throw new Error(`${url}: ${response.status}`);
   }
@@ -165,7 +166,7 @@ async function startGame(
   let trainedWeights: Uint8Array | undefined;
   if (needsTrainedModel) {
     status.textContent = 'Fetching the trained model…';
-    const response = await fetch('models/trained.bpk');
+    const response = await fetch(versioned('models/trained.bpk'));
     if (!response.ok) throw new Error(`models/trained.bpk: ${response.status}`);
     const total = Number(response.headers.get('content-length') ?? 0);
     if (response.body !== null && total > 0) {
