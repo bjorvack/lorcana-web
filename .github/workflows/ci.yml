@@ -1,0 +1,82 @@
+name: ci
+
+# Pull-request gate: builds the engine artifacts at the pin, then runs the
+# unit tests, the Playwright browser tests and the production build, so a
+# broken spec or build is caught before merge. The deploy workflow still
+# re-runs everything on main before publishing.
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the client
+        uses: actions/checkout@v4
+
+      - name: Read the engine pin
+        id: pin
+        run: |
+          echo "repo=$(jq -r .repo engine-pin.json | sed 's#.*github.com/##; s#\.git$##')" >> "$GITHUB_OUTPUT"
+          echo "commit=$(jq -r .commit engine-pin.json)" >> "$GITHUB_OUTPUT"
+
+      # Falls back to the workflow token when ENGINE_TOKEN is unavailable
+      # (fork PRs); that is enough while the engine repo is public.
+      - name: Fetch the engine at the pin
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ steps.pin.outputs.repo }}
+          ref: ${{ steps.pin.outputs.commit }}
+          path: engine-checkout
+          token: ${{ secrets.ENGINE_TOKEN || github.token }}
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+
+      - name: Install wasm-pack
+        uses: taiki-e/install-action@v2
+        with:
+          tool: wasm-pack
+
+      - name: Cache the engine build
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: build/engine
+          cache-all-crates: true
+
+      - name: Install client dependencies
+        run: npm ci
+
+      - name: Build the engine artifacts (wasm + catalog + snapshots)
+        run: LORCANA_ENGINE_SOURCE="$PWD/engine-checkout" ./scripts/sync-engine.sh
+
+      - name: Unit tests (vitest)
+        run: npm test
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Browser tests (Playwright, headless)
+        run: npx playwright test
+
+      - name: Build (tsc + Vite)
+        run: npm run build

@@ -37,7 +37,7 @@ test('a singer exerts to sing a song onto the board', async ({ page }) => {
     await answerChoices(page);
 
     // Ariel first: play her once three ink is down.
-    if (!arielPlayed && (await arielHandCard(page).count()) === 1) {
+    if (!arielPlayed && (await arielHandCard(page).count()) >= 1) {
       await submitPlayByDefinition(page, 'ariel-spectacular-singer');
       arielPlayed = true;
       await expect(arielToken).toBeVisible();
@@ -45,8 +45,10 @@ test('a singer exerts to sing a song onto the board', async ({ page }) => {
 
     // The song's sing variant is its own enumerated affordance, labeled
     // by the card's declared play option.
-    if (arielPlayed && (await songCard(page).count()) === 1) {
-      const singButton = songCard(page).locator('.affordance.play', { hasText: 'Sing' });
+    // The deck runs several copies, so more than one may be in hand.
+    const songsInHand = await songCard(page).count();
+    if (arielPlayed && songsInHand >= 1) {
+      const singButton = songCard(page).first().locator('.affordance.play', { hasText: 'Sing' });
       if ((await singButton.count()) === 1) {
         await expect(arielToken.locator('.badge.exerted')).toBeHidden();
         const eventsBefore = await page.evaluate(async () => {
@@ -60,7 +62,7 @@ test('a singer exerts to sing a song onto the board', async ({ page }) => {
         // song went to the discard (actions never stay in play), and no
         // ink was spent on it.
         await expect(arielToken.locator('.badge.exerted')).toBeVisible({ timeout: 15_000 });
-        await expect(songCard(page)).toHaveCount(0, { timeout: 15_000 });
+        await expect(songCard(page)).toHaveCount(songsInHand - 1, { timeout: 15_000 });
         await expect(
           board.locator('.identity-panel[data-player="viewer"] [data-slot="discard-count"]'),
         ).toHaveText('1');
@@ -91,11 +93,12 @@ test('a singer exerts to sing a song onto the board', async ({ page }) => {
 
     if (sang) break;
 
-    // Ink for the turn (never Ariel — she is the singer), then pass both
-    // seats. No generic plays: the first affordable card would be the
-    // song itself, played for ink before it could be sung.
+    // Ink for the turn (never Ariel — she is the singer — nor the song,
+    // which would otherwise be inked away before it could be sung), then
+    // pass both seats. No generic plays: the first affordable card would
+    // be the song itself, played for ink before it could be sung.
     try {
-      await submitInkExcluding(page, ['ariel-spectacular-singer']);
+      await submitInkExcluding(page, ['ariel-spectacular-singer', 'hakuna-matata']);
     } catch {
       // The hand has no other inkable card this turn — pass instead.
     }
